@@ -41,9 +41,9 @@ entering a swarm's work), **prompt and command injection**, and
 impersonation of agents or peers. Signed, attributable work and bounded
 approvals are the mechanism, not an afterthought.
 
-## For departments and teams
+## For business
 
-The same grid lets an organisation put its **unused machines and server
+The same grid lets a business put its **unused machines and server
 capacity** to work, so that its teams can build apps and services faster
 without buying new infrastructure, while staying inside its own security
 boundary.
