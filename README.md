@@ -14,6 +14,31 @@ bill. The grid lets developers lend spare capacity to the community and draw on
 it when they need more, with every request authenticated, bounded and
 auditable, so sharing is safe by design.
 
+## Trust model: zero trust and quantum safe
+
+A shared grid only works if you can trust code you did not write. Keryx is
+designed around two principles:
+
+- **Zero trust.** No peer, agent or message is trusted because of where it
+  comes from. Every request is authenticated, authorised for one purpose, and
+  checked against policy, and every action is recorded. Work runs with the
+  least privilege it needs.
+- **Quantum safe.** Identity, signing and key exchange are designed to use
+  post-quantum cryptography, so that signed work and recorded history stay
+  trustworthy as quantum computing matures.
+
+Together these aim to prevent **code poisoning** (tampered or malicious code
+entering a swarm's work), **prompt and command injection**, and
+impersonation of agents or peers. Signed, attributable work and bounded
+approvals are the mechanism, not an afterthought.
+
+## For departments and teams
+
+The same grid lets an organisation put its **unused machines and server
+capacity** to work, so that its teams can build apps and services faster
+without buying new infrastructure, while staying inside its own security
+boundary.
+
 ## Where we are
 
 The first piece is the bridge: the control and messaging layer that coordinates
@@ -38,6 +63,9 @@ delivery.
   hardware.
 - **The community grid:** peer-to-peer discovery and sharing of compute between
   developers, with identity, quotas and zero-trust access between peers.
+- **Zero-trust, post-quantum security:** signed and attributable work, bounded
+  approvals, and defences against code poisoning and injection. None of this
+  is shipped yet beyond the existing approval and audit controls.
 - **Air-gapped deployment** for isolated environments (needs Innovox's
   approval, see below).
 
