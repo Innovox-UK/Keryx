@@ -2,14 +2,27 @@
 
 *The herald for your coding agents.*
 
-Keryx is a mailbox and control layer that lets coding agents (Zoo Code, Roo,
-Claude Code, Codex, Bob and others) work together safely: named seats,
-requests and replies, approvals, interrupts, a shared task board, and pairing
-across machines. Every message is a file, so nothing is lost across reloads.
+## Vision
 
-**Status:** pre-release. The first public version is being prepared.
+Keryx is building an **agent community grid**: a global community of agentic
+developers who share secure, freely available compute with each other,
+peer to peer, so that anyone can build quickly and at low cost using swarms of
+coding agents.
 
-## What it does
+Today most people run coding agents alone, on their own machine and their own
+bill. The grid lets developers lend spare capacity to the community and draw on
+it when they need more, with every request authenticated, bounded and
+auditable, so sharing is safe by design.
+
+## Where we are
+
+The first piece is the bridge: the control and messaging layer that coordinates
+agents safely on one machine or across paired machines. The grid is built on
+top of it. **Status:** pre-release. Everything under "Today" works as
+described. Everything under "Planned" is the roadmap, not a promise of
+delivery.
+
+### Today
 
 - Named seats and a lead, with a policy that says who may ask whom for what.
 - Requests, replies, approvals and interrupts, with a journal of every action.
@@ -17,12 +30,16 @@ across machines. Every message is a file, so nothing is lost across reloads.
 - Pairing of workspaces across machines.
 - An approval daemon for safe, bounded, auditable approvals.
 
-## Roadmap
+### Planned
 
-- Observability dashboard (Argus): a read-only view of seats, in-flight work,
-  prompts, approvals and the audit trail.
-- A grid of lightweight coding agents.
-- Air-gapped deployment support.
+- **Observability (Argus):** a read-only view of seats, in-flight work, prompts,
+  approvals and the audit trail, so a swarm can be watched and trusted.
+- **Lightweight coding agents** that join a swarm quickly and run on modest
+  hardware.
+- **The community grid:** peer-to-peer discovery and sharing of compute between
+  developers, with identity, quotas and zero-trust access between peers.
+- **Air-gapped deployment** for isolated environments (needs Innovox's
+  approval, see below).
 
 ## Licence
 
