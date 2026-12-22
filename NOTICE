@@ -1,0 +1,14 @@
+Keryx
+Copyright (c) 2026 Innovox Limited
+
+Licensing is split by component:
+
+- Server, bridge and everything not listed below: Business Source License 1.1
+  (see LICENSE). Changes to the Apache License 2.0 four years after each
+  version's first publication.
+- Client components (none are published yet; they will be listed here by path when they are, for
+  example the command-line client, the SDK and the wire protocol): Apache
+  License, Version 2.0 (see LICENSE-CLIENT).
+
+Third-party components keep their own licences. See the software bill of
+materials published with each release.
