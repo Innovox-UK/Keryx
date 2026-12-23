@@ -32,7 +32,7 @@ delivery.
 
 ### Planned
 
-- **Observability (Argus):** a read-only view of seats, in-flight work, prompts,
+- **Observability dashboard:** a read-only view of seats, in-flight work, prompts,
   approvals and the audit trail, so a swarm can be watched and trusted.
 - **Lightweight coding agents** that join a swarm quickly and run on modest
   hardware.
