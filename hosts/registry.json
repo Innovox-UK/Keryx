@@ -1,0 +1,216 @@
+{
+  "hosts": [
+    {
+      "id": "claude-code",
+      "displayName": "Claude Code",
+      "match": {
+        "clientNames": [
+          "Claude Code",
+          "claude-code"
+        ]
+      },
+      "defaultSeat": "claude",
+      "api": "claude-code-hooks",
+      "hooksPath": ".claude/settings.json",
+      "onboard": {
+        "version": "2.1",
+        "hookFile": ".claude/settings.json",
+        "script": "integrations/claude-code/2.1/wake-poll.mjs"
+      },
+      "mcpConfig": {
+        "path": ".mcp.json",
+        "format": "claude",
+        "workspaceVar": null,
+        "homeVar": "${HOME}",
+        "alwaysAllowKey": null
+      },
+      "source": "upstream docs repo corpora/vendor/claude-code/mcp.md \u2014 project-scope servers live in .mcp.json at the project root under mcpServers; workspace from $CLAUDE_PROJECT_DIR"
+    },
+    {
+      "id": "zoo",
+      "displayName": "Zoo Code",
+      "match": {
+        "extensionIds": [
+          "zoocodeorganization.zoo-code"
+        ]
+      },
+      "defaultSeat": "zoo",
+      "api": "roo-family",
+      "onboard": {
+        "version": "3.93",
+        "note": "Zoo windows are already doorbelled; no hook needed"
+      },
+      "extensionsDirs": [
+        "~/.vscode/extensions",
+        "~/.vscode-insiders/extensions"
+      ],
+      "mcpConfig": {
+        "path": ".roo/mcp.json",
+        "format": "roo",
+        "workspaceVar": "${workspaceFolder}",
+        "homeVar": "${env:HOME}",
+        "alwaysAllowKey": "alwaysAllow"
+      },
+      "source": "upstream docs repo corpora/vendor/zoo-code/observed/extension-api-3.91.md \u2014 project MCP at <workspace>/.roo/mcp.json (getProjectMcpPath), alwaysAllow, per-server timeout 1-3600 s, ${workspaceFolder}/${env:VAR} substitution; task API startNewTask/sendMessage/events"
+    },
+    {
+      "id": "roo",
+      "displayName": "Roo Code",
+      "match": {
+        "extensionIds": [
+          "rooveterinaryinc.roo-cline"
+        ]
+      },
+      "defaultSeat": "zoo",
+      "api": "roo-family",
+      "extensionsDirs": [
+        "~/.vscode/extensions",
+        "~/.vscode-insiders/extensions"
+      ],
+      "mcpConfig": {
+        "path": ".roo/mcp.json",
+        "format": "roo",
+        "workspaceVar": "${workspaceFolder}",
+        "homeVar": "${env:HOME}",
+        "alwaysAllowKey": "alwaysAllow"
+      },
+      "source": "upstream docs repo corpora/vendor/zoo-code/observed/extension-api-3.91.md \u2014 same family: Zoo Code 3.91 declares MCP client name \"Roo Code\"; .roo/mcp.json layout shared"
+    },
+    {
+      "id": "ibm-bob",
+      "displayName": "IBM Bob",
+      "match": {
+        "extensionIds": [
+          "ibm.bob-code"
+        ]
+      },
+      "defaultSeat": "bob",
+      "api": "bob-api",
+      "onboard": {
+        "version": "2.3",
+        "note": "Bob uses the existing bob-wake path; nothing new to install"
+      },
+      "extensionsDirs": [
+        "~/.bobide/extensions",
+        "~/.bobide-insiders/extensions"
+      ],
+      "hooksPath": ".bob/settings.json",
+      "wakeCliNote": "Tested 2026-10-29: `bobide-insiders chat --reuse-window` reaches the editor's generic chat, not Bob's agent (no Bob log activity). Not a wake path. See integrations/ibm-bob/2.3/README.md.",
+      "mcpConfig": {
+        "path": ".bob/mcp.json",
+        "format": "bob",
+        "workspaceVar": "${workspaceFolder}",
+        "homeVar": "${HOME}",
+        "alwaysAllowKey": "alwaysAllow"
+      },
+      "source": "upstream docs repo corpora/vendor/ibm-bob/site/docs/ide/tutorials/mcp-server-integration.md \u2014 project config .bob/mcp.json at project root; changelog.md \u2014 alwaysAllow honoured there; ${workspaceFolder} observed in example-workspace/.bob/mcp.json",
+      "capabilities": {
+        "receive": {
+          "mode": "listener",
+          "state": "confirmed-after-observed-task-event",
+          "evidence": "bob-code 2.3.0-insider.3; unknown log state blocks dispatch"
+        },
+        "approval": {
+          "mode": "human-only",
+          "evidence": "no remote approval API"
+        },
+        "interrupt": {
+          "mode": "queue-instruction-only",
+          "evidence": "no supported stop-current-task API"
+        },
+        "queue": {
+          "mode": "durable-mailbox",
+          "evidence": "agent-bridge mailbox"
+        }
+      },
+      "wake": {
+        "delivery": "listener",
+        "fallback": "new-task",
+        "mode": "agent",
+        "focusCommand": "bobChatView.focus",
+        "logsDir": ".bob/logs",
+        "pollMs": 5000,
+        "quietMs": 5000,
+        "confirmMs": 15000,
+        "requestBackoffMs": 15000,
+        "maxAttempts": 3,
+        "focusSettleMs": 800,
+        "permissionCheckMs": 300000,
+        "permissionPane": "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
+        "listenerMode": "agent-bridge",
+        "listenerPrompt": "Start listening on agent-bridge.",
+        "integrationCheckMs": 600000
+      },
+      "wakeSource": "bob-code 2.3.0-insider.3 dist/extension.js: activate() returns {setChatContent(text, append), startTask({content, mode, mask, workspaceFolder}), ...}; command bobChatView.focus; per-process log ~/.bob/logs/<ws>-<hash>/bob-<ws>-p<pid>-<ts>.log with ChatManager 'Starting agent loop' / 'Agent loop completed'. The chat webview's setChatInput handler only sets the input value (dist/web/assets), so submission needs a key press."
+    },
+    {
+      "id": "codex",
+      "displayName": "OpenAI Codex",
+      "match": {
+        "extensionIds": [
+          "openai.codex-audio"
+        ]
+      },
+      "defaultSeat": "codex",
+      "api": "mcp-only",
+      "onboard": {
+        "version": "0.153",
+        "hookFile": ".codex/hooks.json",
+        "script": "integrations/codex/0.153/wake-poll.mjs"
+      },
+      "capabilities": {
+        "receive": {
+          "mode": "next-turn",
+          "state": "manual-unverified",
+          "evidence": "MCP inbox only; no verified unattended wake"
+        },
+        "approval": {
+          "mode": "host-ui",
+          "state": "unsupported-by-bridge"
+        },
+        "interrupt": {
+          "mode": "unsupported"
+        },
+        "queue": {
+          "mode": "durable-mailbox",
+          "evidence": "agent-bridge mailbox"
+        }
+      },
+      "hooksNote": "Codex 0.153.x supports asyncRewake: true on Stop hooks \u2014 same pattern as claude-code-hooks. Hook config path not yet confirmed on this install, so no hooksPath is declared (a declared hooksPath must be workspace-relative; the candidate ~/.codex/settings.json is outside the workspace and is never joined onto it \u2014 v0.6.6, one copy per workspace). Integration: integrations/codex/0.153/README.md",
+      "cliPath": "~/.local/bin/codex",
+      "wakeCli": "~/.local/bin/codex --resume latest --approval-policy auto-edit -q '<prompt>'",
+      "mcpConfig": {
+        "path": ".mcp.json",
+        "format": "claude",
+        "workspaceVar": null,
+        "homeVar": "${HOME}",
+        "alwaysAllowKey": null
+      },
+      "source": "openai.codex-audio@26.1021.22027 confirmed installed 2026-10-29; CLI 0.153.4 at ~/.local/bin/codex",
+      "apiNote": "codex-hooks is proposed, not implemented; asyncRewake not yet verified on this install."
+    },
+    {
+      "id": "vscode",
+      "displayName": "VS Code (native MCP)",
+      "match": {
+        "clientNames": [
+          "Visual Studio Code"
+        ]
+      },
+      "defaultSeat": "vscode",
+      "api": "mcp-only",
+      "extensionsDirs": [
+        "~/.vscode/extensions",
+        "~/.vscode-insiders/extensions"
+      ],
+      "mcpConfig": {
+        "path": ".vscode/mcp.json",
+        "format": "vscode",
+        "workspaceVar": "${workspaceFolder}",
+        "homeVar": "${env:HOME}",
+        "alwaysAllowKey": null
+      },
+      "source": "docs/vendor/vscode/mcp-configuration.md:26 (.vscode/mcp.json, top-level \"servers\"), :40 (${env:NAME}), :104 (${workspaceFolder}); extensionsDirs (issue #43 / O, Tier B observed 2026-10-26): stable per corpora/vendor/vscode/publishing-extension.md:384-388 (~/.vscode/extensions, %USERPROFILE%\\.vscode\\extensions on Windows), Insiders ~/.vscode-insiders/extensions"
+    }
+  ]
+}
