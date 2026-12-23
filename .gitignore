@@ -1,0 +1,21 @@
+node_modules/
+server/build/
+extension/mailbox.mjs
+*.vsix
+.agent-bridge/
+.DS_Store
+vrag/.chromadb/
+registry/**/__pycache__/
+extension/policy.mjs
+extension/hosts.mjs
+extension/workspace.mjs
+extension/registry.json
+extension/rules/worker-commands.json
+extension/node_modules/
+.client-terms
+tmp/
+# any local python venv stays out of the tree; harmless while session-memory is
+# withdrawn from the shipped registry until v0.8.0
+.venv/
+extension/integrations/
+extension/library/

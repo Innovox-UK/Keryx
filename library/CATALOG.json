@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "documents": [
+    {
+      "id": "worker-commands",
+      "file": "worker-commands.md",
+      "title": "Worker command rules (agent-bridge)",
+      "origin": "copied verbatim from rules/worker-commands.md (owner-approved by sha)",
+      "sha256": "323a2ebe7acdbcdef1fc1e4b917522e912f9fc5e29fd682a9530753a374b9db1"
+    },
+    {
+      "id": "adlc",
+      "file": "adlc.md",
+      "title": "The ADLC process, applied to agent work",
+      "origin": "adapted from the lead workspace process doc; IBM source facts in read-logs/ibm-adlc.md (licence forbids copying text)",
+      "sha256": "cb72e7322ca1bfd2eee314623b8852095036861ea9550c764bb1ce3814c5764e"
+    },
+    {
+      "id": "ibm-adlc-read-log",
+      "file": "read-logs/ibm-adlc.md",
+      "title": "Read log: IBM ADLC article (facts and URL only)",
+      "origin": "licence forbids copying the text; facts plus URL",
+      "sha256": "78c9d7ee7139add8758953c6ae03663c97a38516c1c12eb70b7da4b6b42dc477"
+    }
+  ]
+}
